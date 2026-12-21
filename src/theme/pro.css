@@ -335,7 +335,7 @@ select:focus, input:focus, .msel-btn:focus{border-color:var(--pro-brand-2) !impo
 .tabbtn{font-size:13.5px !important;}
 .tabbtn:hover{color:var(--pro-brand-2) !important;}
 .chc-ring-pct .lbl{text-transform:none !important; letter-spacing:.01em !important; font-size:10px !important;}
-#ov-tipos-resp{background:var(--pro-surface) !important; color:var(--pro-text) !important; border:1px solid var(--pro-line) !important;}
+#ov-tipos-resp{background-color:var(--pro-surface) !important; color:var(--pro-text) !important; border:1px solid var(--pro-line) !important;}
 #poros-status-msel .msel-btn, #supl-motivo-msel .msel-btn{background:var(--pro-surface) !important; color:var(--pro-text) !important; border:1px solid var(--pro-line) !important;}
 #poros-status-msel .msel-btn::after, #supl-motivo-msel .msel-btn::after{color:var(--pro-text-3) !important;}
 #supl-search{background:var(--pro-surface) !important; border:1px solid var(--pro-line) !important; color:var(--pro-text) !important;}
@@ -387,7 +387,7 @@ select:focus, input:focus, .msel-btn:focus{border-color:var(--pro-brand-2) !impo
   .tabbar::-webkit-scrollbar{display:none;}
 }
 /* =====================================================================
-   v3 · Saúde das OS's
+   v3 · Saúde das OS
    Todos os seletores abaixo são exclusivos de saude-os (classes os-detail/odk/
    proj-chip/os-modal/odf, ids #ov-gauge #contrato-health #concentracao-*
    #detalhe-table #supl-table) — exceto o bloco "barra de filtros", que é
@@ -579,7 +579,7 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
 @media (max-width:900px){ #ab-stats{grid-template-columns:repeat(2, minmax(0,1fr));} }
 
 #eq-list .bar-row{padding:5px 0 !important; gap:14px !important;}
-#eq-list .bar-row .label{flex:0 0 230px !important; max-width:230px; font-size:13px; color:var(--pro-text);}
+#eq-list .bar-row .label{flex:0 0 280px !important; max-width:280px; font-size:13px; color:var(--pro-text);}
 #eq-list .bar-track{height:8px !important; border:0 !important; border-radius:2px !important; background:var(--pro-surface-3) !important;}
 #eq-list .bar-fill{background:var(--pro-brand-2) !important; border-radius:2px !important; min-width:3px;}
 #eq-list .bar-row:hover .bar-fill{background:var(--pro-brand-3) !important;}
@@ -692,3 +692,50 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
 #kpi-grid:has(+ #ov-gauge) .pg-stat-nums{min-width:0;}
 #kpi-grid:has(+ #ov-gauge) .pg-stat-nums .k{white-space:normal !important; line-height:1.3;}
 @media (max-width:1380px){ #kpi-grid:has(+ #ov-gauge) .pg-stat-icon{display:none !important;} }
+
+/* =====================================================================
+   v4 · PADRONIZAÇÃO (alinhamentos, campos, quebras, rodapé)
+   ===================================================================== */
+/* título do cartão alinhado à base dos controles ao lado */
+.card-head:has(.filters){align-items:flex-end !important;}
+.card-head:has(.filters) > h3{padding-bottom:8px; margin-bottom:0 !important;}
+.card-head .filters{align-items:flex-end !important; gap:12px !important;}
+.card-head .filters .field{gap:5px !important;}
+
+/* campos dentro dos cartões = mesmo padrão da barra de filtros */
+.card .search-input, .card select, .card .msel-btn{height:34px !important; box-sizing:border-box !important; background-color:var(--pro-surface) !important; border:1px solid var(--pro-line) !important; border-radius:6px !important; color:var(--pro-text) !important; font-size:13px !important; padding-top:0 !important; padding-bottom:0 !important; box-shadow:none !important;}
+.card .search-input::placeholder{color:var(--pro-text-3) !important;}
+.card .search-input:focus, .card select:focus, .global-filters .search-input:focus{outline:none !important; border-color:var(--pro-brand-2) !important; box-shadow:0 0 0 3px color-mix(in srgb, var(--pro-brand-2) 18%, transparent) !important;}
+.card .date-toggle{height:34px !important; box-sizing:border-box !important;}
+.card .date-toggle button{height:28px !important; padding-top:0 !important; padding-bottom:0 !important;}
+.card .small-btn, .card .icon-btn, #supl-export-btn{height:34px !important; box-sizing:border-box !important; border-radius:6px !important; font-size:13px !important; display:inline-flex !important; align-items:center; justify-content:center; gap:6px;}
+
+/* todos os selects com a mesma seta discreta */
+select, .card select, .global-filters select, .card-head select{-webkit-appearance:none !important; -moz-appearance:none !important; appearance:none !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-position:right 11px center !important; background-size:10px 6px !important; padding-left:11px !important; padding-right:30px !important;}
+
+/* rodapé igual nos três painéis */
+.bm-footer{display:flex !important; justify-content:space-between !important; align-items:center !important; gap:12px; flex-wrap:wrap; text-align:left !important; margin:32px 0 0 !important; padding:18px 0 28px !important; border-top:1px solid var(--pro-line) !important; font-size:12.5px !important; color:var(--pro-text-3) !important; background:transparent !important;}
+.bm-footer b{color:var(--pro-text-2); font-weight:600;}
+.bm-footer .bm-footer-brand{display:inline; color:var(--pro-text-3) !important; font-weight:400 !important;}
+
+/* Efetivo · planejamento: colunas de dia com largura igual */
+#plan-accordions .heatmap td.heat-cell, #plan-accordions .heatmap thead tr:last-child th:not(.rowlabel):not(:first-child){width:28px !important; min-width:28px !important; max-width:28px !important; box-sizing:border-box;}
+.badge-contrato{white-space:nowrap !important;}
+
+/* Improdutividades · detalhamento: cabeçalhos completos em até 3 linhas */
+#sup-detail-table th{white-space:normal !important; max-width:none !important; overflow:visible !important; text-overflow:clip !important; min-width:86px; line-height:1.25 !important; vertical-align:bottom !important; padding-top:10px !important; padding-bottom:10px !important;}
+#sup-detail-table th:first-child{min-width:120px;}
+
+/* Saúde · concentração: rótulo da OS com mais espaço, até 2 linhas */
+#concentracao-list .bar-row{grid-template-columns:minmax(300px,42%) 1fr 150px !important;}
+#concentracao-list .bar-row .label{white-space:normal !important; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.35;}
+
+/* números sempre tabulares e alinhados à direita nas colunas numéricas */
+td.num-col, th.num-col, .num{font-variant-numeric:tabular-nums !important;}
+@media (max-width:680px){
+  #concentracao-list .bar-row{grid-template-columns:1fr auto !important;}
+}
+
+/* seta dos menus personalizados igual à dos selects */
+.msel-btn::after{content:"" !important; width:10px; height:6px; right:11px !important; font-size:0 !important; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 10px 6px !important;}
+.msel-btn{padding-right:30px !important;}

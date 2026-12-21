@@ -67,6 +67,40 @@ JS_COLOR_SWAPS = {
     ],
 }
 
+# Percentuais no padrão brasileiro (vírgula decimal), só exibição.
+PCT_SWAPS = [
+    ("const fmtPct = n => (n*100).toFixed(0) + '%';",
+     "const fmtPct = n => (n*100).toLocaleString('pt-BR', {maximumFractionDigits:0}) + '%';"),
+    ("const fmtPct1 = n => (n*100).toFixed(1) + '%';",
+     "const fmtPct1 = n => (n*100).toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';"),
+]
+JS_COLOR_SWAPS.setdefault("efetivo", []).extend(PCT_SWAPS)
+JS_COLOR_SWAPS.setdefault("improdutividades", []).extend(PCT_SWAPS)
+
+# Textos e rodapé padronizados (só apresentação).
+FOOTER = ('<footer class="bm-footer"><span class="bm-footer-brand"><b>BarchMind</b> &middot; Engenharia e Construção</span>'
+          '<span>Projeto demonstrativo &middot; dados fictícios</span></footer>')
+FOOTER_RE = re.compile(r'<footer class="bm-footer">.*?</footer>', re.S)
+CREDITS_RE = re.compile(r'<div class="bm-credits">.*?</div>')
+TEXT_ALL = {
+    "efetivo": [("OS's", "OS"), ("&#128200; Empilhado x Real", "Empilhado × Real"),
+                ('<span class="eyebrow">BarchMind &middot; Confronto de Mão de Obra</span>',
+                 '<span class="eyebrow">Painel de Confronto &middot; Apontamento &times; Empilhamento</span>')],
+    "improdutividades": [("OS's", "OS"), ("<h1>Painel de Improdutividades</h1>", "<h1>Improdutividades</h1>")],
+    "saude-os": [("OS's", "OS"), ("FAD's", "FADs")],
+}
+
+
+def standardize(name, html):
+    for old, new in TEXT_ALL.get(name, []):
+        html = html.replace(old, new)
+    if name == "efetivo":
+        html = CREDITS_RE.sub(FOOTER, html, count=1)
+    else:
+        html, n = FOOTER_RE.subn(FOOTER, html, count=1)
+        assert n == 1, f"{name}: rodapé não encontrado"
+    return html
+
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -106,7 +140,7 @@ def theme(name, html, css):
             continue
         assert html.count(old) == 1, f"{name}: literal não encontrado: {old}"
         html = html.replace(old, new)
-    return html
+    return standardize(name, html)
 
 
 def main():

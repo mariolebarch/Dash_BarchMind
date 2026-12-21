@@ -570,7 +570,7 @@ tr.cf-os-row.expanded td{background:var(--steel-soft);}
 tr.cf-os-row .expand-hint, tr.ov-colab-os-row .expand-hint{font-size:9.5px; color:var(--text-muted); text-transform:none; font-weight:400; margin-left:6px;}
 /* Linhas da tabela Confronto OS × Função (.cf-confronto-row, além da
    .cf-os-row genérica): acento de cor na borda esquerda pela mesma cor do
-   chip de Situação, OS em mono-tag (padrão já usado em Saúde das OS's) e
+   chip de Situação, OS em mono-tag (padrão já usado em Saúde das OS) e
    um chevron que gira ao expandir, no lugar do texto ▸/▾ — dá mais cara
    do tema BarchMind (grafite/laranja) sem mexer nas outras tabelas que também
    usam .cf-os-row/.cf-detail-row (Apontamento Detalhado, Visão Geral). */
@@ -1169,7 +1169,7 @@ select:focus, input:focus, .msel-btn:focus{border-color:var(--pro-brand-2) !impo
 .tabbtn{font-size:13.5px !important;}
 .tabbtn:hover{color:var(--pro-brand-2) !important;}
 .chc-ring-pct .lbl{text-transform:none !important; letter-spacing:.01em !important; font-size:10px !important;}
-#ov-tipos-resp{background:var(--pro-surface) !important; color:var(--pro-text) !important; border:1px solid var(--pro-line) !important;}
+#ov-tipos-resp{background-color:var(--pro-surface) !important; color:var(--pro-text) !important; border:1px solid var(--pro-line) !important;}
 #poros-status-msel .msel-btn, #supl-motivo-msel .msel-btn{background:var(--pro-surface) !important; color:var(--pro-text) !important; border:1px solid var(--pro-line) !important;}
 #poros-status-msel .msel-btn::after, #supl-motivo-msel .msel-btn::after{color:var(--pro-text-3) !important;}
 #supl-search{background:var(--pro-surface) !important; border:1px solid var(--pro-line) !important; color:var(--pro-text) !important;}
@@ -1221,7 +1221,7 @@ select:focus, input:focus, .msel-btn:focus{border-color:var(--pro-brand-2) !impo
   .tabbar::-webkit-scrollbar{display:none;}
 }
 /* =====================================================================
-   v3 · Saúde das OS's
+   v3 · Saúde das OS
    Todos os seletores abaixo são exclusivos de saude-os (classes os-detail/odk/
    proj-chip/os-modal/odf, ids #ov-gauge #contrato-health #concentracao-*
    #detalhe-table #supl-table) — exceto o bloco "barra de filtros", que é
@@ -1413,7 +1413,7 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
 @media (max-width:900px){ #ab-stats{grid-template-columns:repeat(2, minmax(0,1fr));} }
 
 #eq-list .bar-row{padding:5px 0 !important; gap:14px !important;}
-#eq-list .bar-row .label{flex:0 0 230px !important; max-width:230px; font-size:13px; color:var(--pro-text);}
+#eq-list .bar-row .label{flex:0 0 280px !important; max-width:280px; font-size:13px; color:var(--pro-text);}
 #eq-list .bar-track{height:8px !important; border:0 !important; border-radius:2px !important; background:var(--pro-surface-3) !important;}
 #eq-list .bar-fill{background:var(--pro-brand-2) !important; border-radius:2px !important; min-width:3px;}
 #eq-list .bar-row:hover .bar-fill{background:var(--pro-brand-3) !important;}
@@ -1526,6 +1526,53 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
 #kpi-grid:has(+ #ov-gauge) .pg-stat-nums{min-width:0;}
 #kpi-grid:has(+ #ov-gauge) .pg-stat-nums .k{white-space:normal !important; line-height:1.3;}
 @media (max-width:1380px){ #kpi-grid:has(+ #ov-gauge) .pg-stat-icon{display:none !important;} }
+
+/* =====================================================================
+   v4 · PADRONIZAÇÃO (alinhamentos, campos, quebras, rodapé)
+   ===================================================================== */
+/* título do cartão alinhado à base dos controles ao lado */
+.card-head:has(.filters){align-items:flex-end !important;}
+.card-head:has(.filters) > h3{padding-bottom:8px; margin-bottom:0 !important;}
+.card-head .filters{align-items:flex-end !important; gap:12px !important;}
+.card-head .filters .field{gap:5px !important;}
+
+/* campos dentro dos cartões = mesmo padrão da barra de filtros */
+.card .search-input, .card select, .card .msel-btn{height:34px !important; box-sizing:border-box !important; background-color:var(--pro-surface) !important; border:1px solid var(--pro-line) !important; border-radius:6px !important; color:var(--pro-text) !important; font-size:13px !important; padding-top:0 !important; padding-bottom:0 !important; box-shadow:none !important;}
+.card .search-input::placeholder{color:var(--pro-text-3) !important;}
+.card .search-input:focus, .card select:focus, .global-filters .search-input:focus{outline:none !important; border-color:var(--pro-brand-2) !important; box-shadow:0 0 0 3px color-mix(in srgb, var(--pro-brand-2) 18%, transparent) !important;}
+.card .date-toggle{height:34px !important; box-sizing:border-box !important;}
+.card .date-toggle button{height:28px !important; padding-top:0 !important; padding-bottom:0 !important;}
+.card .small-btn, .card .icon-btn, #supl-export-btn{height:34px !important; box-sizing:border-box !important; border-radius:6px !important; font-size:13px !important; display:inline-flex !important; align-items:center; justify-content:center; gap:6px;}
+
+/* todos os selects com a mesma seta discreta */
+select, .card select, .global-filters select, .card-head select{-webkit-appearance:none !important; -moz-appearance:none !important; appearance:none !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-position:right 11px center !important; background-size:10px 6px !important; padding-left:11px !important; padding-right:30px !important;}
+
+/* rodapé igual nos três painéis */
+.bm-footer{display:flex !important; justify-content:space-between !important; align-items:center !important; gap:12px; flex-wrap:wrap; text-align:left !important; margin:32px 0 0 !important; padding:18px 0 28px !important; border-top:1px solid var(--pro-line) !important; font-size:12.5px !important; color:var(--pro-text-3) !important; background:transparent !important;}
+.bm-footer b{color:var(--pro-text-2); font-weight:600;}
+.bm-footer .bm-footer-brand{display:inline; color:var(--pro-text-3) !important; font-weight:400 !important;}
+
+/* Efetivo · planejamento: colunas de dia com largura igual */
+#plan-accordions .heatmap td.heat-cell, #plan-accordions .heatmap thead tr:last-child th:not(.rowlabel):not(:first-child){width:28px !important; min-width:28px !important; max-width:28px !important; box-sizing:border-box;}
+.badge-contrato{white-space:nowrap !important;}
+
+/* Improdutividades · detalhamento: cabeçalhos completos em até 3 linhas */
+#sup-detail-table th{white-space:normal !important; max-width:none !important; overflow:visible !important; text-overflow:clip !important; min-width:86px; line-height:1.25 !important; vertical-align:bottom !important; padding-top:10px !important; padding-bottom:10px !important;}
+#sup-detail-table th:first-child{min-width:120px;}
+
+/* Saúde · concentração: rótulo da OS com mais espaço, até 2 linhas */
+#concentracao-list .bar-row{grid-template-columns:minmax(300px,42%) 1fr 150px !important;}
+#concentracao-list .bar-row .label{white-space:normal !important; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.35;}
+
+/* números sempre tabulares e alinhados à direita nas colunas numéricas */
+td.num-col, th.num-col, .num{font-variant-numeric:tabular-nums !important;}
+@media (max-width:680px){
+  #concentracao-list .bar-row{grid-template-columns:1fr auto !important;}
+}
+
+/* seta dos menus personalizados igual à dos selects */
+.msel-btn::after{content:"" !important; width:10px; height:6px; right:11px !important; font-size:0 !important; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 10px 6px !important;}
+.msel-btn{padding-right:30px !important;}
 </style>
 
 <div id="page-loader">
@@ -1539,7 +1586,7 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
   <header class="masthead">
     <div class="masthead-brand"><a class="pro-brand" href="index.html" title="BarchMind — início"><svg class="pro-brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="pbm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="url(#pbm-g)"/><rect x="7" y="16" width="4.5" height="9" rx="1.2" fill="#ffffff"/><rect x="13.75" y="11" width="4.5" height="14" rx="1.2" fill="#ffffff"/><rect x="20.5" y="6" width="4.5" height="19" rx="1.2" fill="#fdba74"/></svg><span class="pro-brand-text"><b>BarchMind</b><small>Engenharia e Construção</small></span></a>
       <div class="masthead-title">
-        <span class="eyebrow">BarchMind &middot; Confronto de Mão de Obra</span>
+        <span class="eyebrow">Painel de Confronto &middot; Apontamento &times; Empilhamento</span>
         <h1>Efetivo &times; Empilhamento</h1>
       </div>
     </div>
@@ -1702,7 +1749,7 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
       <div class="card-head">
         <h3>Confronto OS &times; Função</h3>
         <label class="cf-multi-toggle" title="Quando ligado, abrir o detalhamento de uma OS não fecha as outras já abertas">
-          <span>Abrir várias OS's</span>
+          <span>Abrir várias OS</span>
           <span class="switch"><input type="checkbox" id="cf-multi-expand-toggle"><span class="switch-slider"></span></span>
         </label>
       </div>
@@ -1732,7 +1779,7 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
         <div class="filters">
           <div class="field"><label>OS</label><div class="msel" id="hm-os-msel"></div></div>
           <div class="field"><label>Buscar função</label><input class="search-input" id="hm-search" placeholder="ex: soldador"></div>
-          <div class="field"><label>&nbsp;</label><button class="small-btn" id="scurve-toggle-btn" type="button">&#128200; Empilhado x Real</button></div>
+          <div class="field"><label>&nbsp;</label><button class="small-btn" id="scurve-toggle-btn" type="button">Empilhado × Real</button></div>
           <div class="field"><label>&nbsp;</label><button class="small-btn" id="hm-clear-btn" type="button">Limpar filtros</button></div>
         </div>
       </div>
@@ -1842,7 +1889,7 @@ table.os-detail-func-table tbody td:nth-last-child(2){background:color-mix(in sr
   <g><g transform="translate(160,113)"><circle cx="0" cy="-9" r="6.5" fill="#e8b88a"/><path d="M-7.5 -12 A7.5 6.5 0 0 1 7.5 -12 L8.5 -9.5 L-8.5 -9.5Z" fill="#ffc300"/><rect x="-8" y="-2" width="16" height="17" rx="5" fill="#ff6b1a"/><rect x="-8" y="3" width="16" height="2.6" fill="#ffffff" opacity=".85"/><path d="M-5 15 L-6 27 M5 15 L6 27" stroke="#0d1b2a" stroke-width="4.4" stroke-linecap="round"/><path d="M-7.5 1 L-13 9" stroke="#ff6b1a" stroke-width="4.4" stroke-linecap="round"/><g class="bm-work"><path d="M7.5 1 L15 6" stroke="#ff6b1a" stroke-width="4.4" stroke-linecap="round"/><rect x="13" y="3" width="10" height="4" rx="1.4" fill="#5a6b7d"/></g></g><path class="bm-spark" d="M178 112 l3 -4 l1 3 l3 -3 l-1 4 l3 1 l-4 1z" fill="#ffc300"/><g transform="translate(100,153)"><circle cx="0" cy="-9" r="6.5" fill="#e8b88a"/><path d="M-7.5 -12 A7.5 6.5 0 0 1 7.5 -12 L8.5 -9.5 L-8.5 -9.5Z" fill="#ffc300"/><rect x="-8" y="-2" width="16" height="17" rx="5" fill="#3a86ff"/><rect x="-8" y="3" width="16" height="2.6" fill="#ffffff" opacity=".85"/><path d="M-5 15 L-6 27 M5 15 L6 27" stroke="#0d1b2a" stroke-width="4.4" stroke-linecap="round"/><path d="M-7.5 1 L-13 9" stroke="#3a86ff" stroke-width="4.4" stroke-linecap="round"/><g class=""><path d="M7.5 1 L15 6" stroke="#3a86ff" stroke-width="4.4" stroke-linecap="round"/></g></g><g transform="translate(1320,153)"><circle cx="0" cy="-9" r="6.5" fill="#e8b88a"/><path d="M-7.5 -12 A7.5 6.5 0 0 1 7.5 -12 L8.5 -9.5 L-8.5 -9.5Z" fill="#ffc300"/><rect x="-8" y="-2" width="16" height="17" rx="5" fill="#ff6b1a"/><rect x="-8" y="3" width="16" height="2.6" fill="#ffffff" opacity=".85"/><path d="M-5 15 L-6 27 M5 15 L6 27" stroke="#0d1b2a" stroke-width="4.4" stroke-linecap="round"/><path d="M-7.5 1 L-13 9" stroke="#ff6b1a" stroke-width="4.4" stroke-linecap="round"/><g class="bm-work"><path d="M7.5 1 L15 6" stroke="#ff6b1a" stroke-width="4.4" stroke-linecap="round"/><rect x="13" y="3" width="10" height="4" rx="1.4" fill="#5a6b7d"/></g></g><g transform="translate(1356,153)"><circle cx="0" cy="-9" r="6.5" fill="#e8b88a"/><path d="M-7.5 -12 A7.5 6.5 0 0 1 7.5 -12 L8.5 -9.5 L-8.5 -9.5Z" fill="#ffc300"/><rect x="-8" y="-2" width="16" height="17" rx="5" fill="#3a86ff"/><rect x="-8" y="3" width="16" height="2.6" fill="#ffffff" opacity=".85"/><path d="M-5 15 L-6 27 M5 15 L6 27" stroke="#0d1b2a" stroke-width="4.4" stroke-linecap="round"/><path d="M-7.5 1 L-13 9" stroke="#3a86ff" stroke-width="4.4" stroke-linecap="round"/><g class=""><path d="M7.5 1 L15 6" stroke="#3a86ff" stroke-width="4.4" stroke-linecap="round"/></g></g><g transform="translate(300,181)"><path d="M-7 0 L-2 -18 L2 -18 L7 0Z" fill="#ff6b1a"/><rect x="-4.5" y="-11" width="9" height="3" fill="#fff"/><rect x="-9" y="-2" width="18" height="2" fill="#0d1b2a"/></g><g transform="translate(330,181)"><path d="M-7 0 L-2 -18 L2 -18 L7 0Z" fill="#ff6b1a"/><rect x="-4.5" y="-11" width="9" height="3" fill="#fff"/><rect x="-9" y="-2" width="18" height="2" fill="#0d1b2a"/></g><g transform="translate(1520,181)"><path d="M-7 0 L-2 -18 L2 -18 L7 0Z" fill="#ff6b1a"/><rect x="-4.5" y="-11" width="9" height="3" fill="#fff"/><rect x="-9" y="-2" width="18" height="2" fill="#0d1b2a"/></g><g transform="translate(1550,181)"><path d="M-7 0 L-2 -18 L2 -18 L7 0Z" fill="#ff6b1a"/><rect x="-4.5" y="-11" width="9" height="3" fill="#fff"/><rect x="-9" y="-2" width="18" height="2" fill="#0d1b2a"/></g><g transform="translate(1490,150)"><rect x="0" y="0" width="90" height="10" rx="2" fill="#ffc300"/><path d="M6 0 l8 0 l-6 10 l-8 0z" fill="#0d1b2a"/><path d="M22 0 l8 0 l-6 10 l-8 0z" fill="#0d1b2a"/><path d="M38 0 l8 0 l-6 10 l-8 0z" fill="#0d1b2a"/><path d="M54 0 l8 0 l-6 10 l-8 0z" fill="#0d1b2a"/><path d="M70 0 l8 0 l-6 10 l-8 0z" fill="#0d1b2a"/><path d="M86 0 l8 0 l-6 10 l-8 0z" fill="#0d1b2a"/><path d="M8 10 V31 M82 10 V31" stroke="#5a6b7d" stroke-width="3"/></g></g>
 </svg>
 </div>
-<div class="bm-credits"><b>BarchMind</b> &middot; Engenharia e Construção — projeto demonstrativo com dados fictícios</div>
+<footer class="bm-footer"><span class="bm-footer-brand"><b>BarchMind</b> &middot; Engenharia e Construção</span><span>Projeto demonstrativo &middot; dados fictícios</span></footer>
 </div>
 
 <div class="email-modal-overlay" id="email-modal-overlay" hidden>
@@ -1901,8 +1948,8 @@ window.BarchMind.efetivo = {
   hasData: () => HAS_DATA,
 };
 const fmtInt = n => n.toLocaleString('pt-BR');
-const fmtPct = n => (n*100).toFixed(0) + '%';
-const fmtPct1 = n => (n*100).toFixed(1) + '%';
+const fmtPct = n => (n*100).toLocaleString('pt-BR', {maximumFractionDigits:0}) + '%';
+const fmtPct1 = n => (n*100).toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
 
 function osLabel(osKey){ if(osKey === 'Apoio') return 'Apoio'; if(osKey === null || osKey === undefined || osKey === 'null' || osKey === 'NaN' || (typeof osKey === 'number' && isNaN(osKey))) return 'S/ nº'; return osKey; }
 function osTitulo(osKey){ const m = DATA.os_meta[osKey]; if(!m) return ''; return m.titulo || (m.somente_efetivo ? 'Sem plano cadastrado' : ''); }
@@ -2284,7 +2331,7 @@ function renderGlobalFilters(){
   // Disciplina por CARGO/função, não o rótulo da OS em os_meta — esse rótulo
   // pode vir combinado ("Mecânica / Elétrica / Andaime") quando a OS é
   // multidisciplinar, o que fazia um filtro por "Andaime" sozinho não achar
-  // nenhuma dessas OS's. Filtrando por função dá pra isolar só o
+  // nenhuma dessas OS. Filtrando por função dá pra isolar só o
   // empilhamento de uma disciplina mesmo dentro de uma OS que mistura
   // várias. Recalculada aqui (início do renderAll) para ficar sempre
   // atualizada antes de qualquer outro render/export usá-la.
@@ -2486,7 +2533,7 @@ function renderOsColabTable(ef){
 
   // Grade de cartões compacta, uma linha só por OS: o nº de pessoas fica
   // à esquerda (no lugar do antigo "#rank"), e a % já vem junto do nome
-  // da OS — cartão mais baixo, e sem corte/rolagem: todas as OS's
+  // da OS — cartão mais baixo, e sem corte/rolagem: todas as OS
   // aparecem sempre.
   const chipsHtml = entries.map(([os,rec])=>{
     const contrato = contratoOfOs(os);
@@ -3261,8 +3308,8 @@ function renderConfrontoTable(){
       <td><span class="chip ${o.status}">${STATUS_LABEL[o.status]}</span></td>`;
     // Clique único expande/recolhe; por padrão (multiExpand desligado) abrir
     // uma OS fecha a que já estava aberta (accordion) — o toggle "Abrir
-    // várias OS's" no cabeçalho do card libera abrir mais de uma ao mesmo
-    // tempo pra quem quiser comparar duas OS's lado a lado na tabela.
+    // várias OS" no cabeçalho do card libera abrir mais de uma ao mesmo
+    // tempo pra quem quiser comparar duas OS lado a lado na tabela.
     tr.addEventListener('click', ()=>{
       const isOpen = f.expanded.has(o.os);
       if(!state.cf.multiExpand && !isOpen) f.expanded.clear();
