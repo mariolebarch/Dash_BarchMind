@@ -39,6 +39,19 @@ Ordens de Serviço — e mostram onde a obra está desviando do planejado.
 - Tema claro/escuro, responsivo, exportação de tabelas para Excel e de
   telas para PNG/PDF.
 
+## Alterar o visual
+
+O layout dos três painéis vem de um único arquivo, `src/theme/pro.css`
+(IBM Plex, paleta neutra com azul-marinho institucional e cores só onde
+há significado: contrato e status). Depois de editá-lo:
+
+```bash
+python scripts/apply_theme.py
+```
+
+O script injeta o tema nos templates de `src/` e regenera as páginas da
+raiz mantendo os dados já embutidos. Ele não altera nenhuma regra de cálculo.
+
 ## Estrutura
 
 ```
@@ -49,6 +62,8 @@ saude-os.html
 src/                       Templates dos painéis (placeholder __DATA_JSON__ + ETL em JS)
 dados-exemplo/             Planilhas fictícias no formato esperado por cada painel
 scripts/build.py           Injeta um bundle.json num template -> HTML autocontido
+scripts/apply_theme.py     Aplica src/theme/pro.css nos templates e regenera as páginas
+src/theme/pro.css          Tema visual corporativo (fonte única do layout dos painéis)
 assets/logo-barchmind.svg  Logo
 docs-img/                  Capturas de tela
 ```
