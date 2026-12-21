@@ -16,16 +16,17 @@ PANELS = ["efetivo", "improdutividades", "saude-os"]
 PLACEHOLDER = "__DATA_JSON__"
 
 FONTS_RE = re.compile(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">')
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400'
-         '&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">')
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700'
+         '&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
 
 BRAND = (
     '<a class="pro-brand" href="index.html" title="BarchMind — início">'
     '<svg class="pro-brand-mark" viewBox="0 0 32 32" aria-hidden="true">'
-    '<rect width="32" height="32" rx="6" fill="#ffffff"/>'
-    '<rect x="7" y="16" width="4.5" height="9" rx="1" fill="#0f2640"/>'
-    '<rect x="13.75" y="11" width="4.5" height="14" rx="1" fill="#0f2640"/>'
-    '<rect x="20.5" y="6" width="4.5" height="19" rx="1" fill="#c25b14"/>'
+    '<defs><linearGradient id="pbm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs>'
+    '<rect width="32" height="32" rx="7" fill="url(#pbm-g)"/>'
+    '<rect x="7" y="16" width="4.5" height="9" rx="1.2" fill="#ffffff"/>'
+    '<rect x="13.75" y="11" width="4.5" height="14" rx="1.2" fill="#ffffff"/>'
+    '<rect x="20.5" y="6" width="4.5" height="19" rx="1.2" fill="#fdba74"/>'
     '</svg>'
     '<span class="pro-brand-text"><b>BarchMind</b><small>Engenharia e Construção</small></span>'
     '</a>'
@@ -35,24 +36,24 @@ BRAND_RE = re.compile(r'(<div class="masthead-brand">)(.*?)(\s*<div class="masth
 # Literais de cor no JS (Saúde das OS's): mesmas cores, outra paleta.
 JS_COLOR_SWAPS = {
     "saude-os": [
-        ("{match:'ALFA', glow:'#ff6b1a', cls:'bm-c-alfa'}", "{match:'ALFA', glow:'#c9732d', cls:'bm-c-alfa'}"),
-        ("{match:'BETA', glow:'#3a86ff', cls:'bm-c-beta'}", "{match:'BETA', glow:'#3c6fa5', cls:'bm-c-beta'}"),
-        ("{match:'GAMA', glow:'#2ec4b6', cls:'bm-c-gama'}", "{match:'GAMA', glow:'#4a8a7c', cls:'bm-c-gama'}"),
-        ("{from:0, to:.2, color:'#3a86ff'}", "{from:0, to:.2, color:'#d5dce5'}"),
-        ("{from:.2, to:.4, color:'#2ec4b6'}", "{from:.2, to:.4, color:'#bfc9d6'}"),
-        ("{from:.4, to:.6, color:'#ffc300'}", "{from:.4, to:.6, color:'#a5b3c4'}"),
-        ("{from:.6, to:.8, color:'#ff6b1a'}", "{from:.6, to:.8, color:'#d9a441'}"),
-        ("{from:.8, to:1, color:'#e63946'}", "{from:.8, to:1, color:'#c8483b'}"),
-        ("const DEFAULT_RING_GLOW = '#ffc300';", "const DEFAULT_RING_GLOW = '#3c6fa5';"),
+        ("{match:'ALFA', glow:'#ff6b1a', cls:'bm-c-alfa'}", "{match:'ALFA', glow:'#ea580c', cls:'bm-c-alfa'}"),
+        ("{match:'BETA', glow:'#3a86ff', cls:'bm-c-beta'}", "{match:'BETA', glow:'#2563eb', cls:'bm-c-beta'}"),
+        ("{match:'GAMA', glow:'#2ec4b6', cls:'bm-c-gama'}", "{match:'GAMA', glow:'#0d9488', cls:'bm-c-gama'}"),
+        ("{from:0, to:.2, color:'#3a86ff'}", "{from:0, to:.2, color:'#dbeafe'}"),
+        ("{from:.2, to:.4, color:'#2ec4b6'}", "{from:.2, to:.4, color:'#bfdbfe'}"),
+        ("{from:.4, to:.6, color:'#ffc300'}", "{from:.4, to:.6, color:'#93c5fd'}"),
+        ("{from:.6, to:.8, color:'#ff6b1a'}", "{from:.6, to:.8, color:'#f59e0b'}"),
+        ("{from:.8, to:1, color:'#e63946'}", "{from:.8, to:1, color:'#ef4444'}"),
+        ("const DEFAULT_RING_GLOW = '#ffc300';", "const DEFAULT_RING_GLOW = '#2563eb';"),
         ("{estourado:'#ff6b74', critico:'#ff6b74', atencao:'#ffc300', confortavel:'#3fd6c6'}",
-         "{estourado:'#c8483b', critico:'#c8483b', atencao:'#c58a1a', confortavel:'#2f8a5c'}"),
-        ("<span class=\"v\" style=\"${hhSaldoFinal<0?'color:#ff6b74;':''}\">", "<span class=\"v\" style=\"${hhSaldoFinal<0?'color:#b42318;':''}\">"),
-        ("style=\"${saldoFinalRsTotal<0?'color:#ff6b74;':''}font-size:17px;\"", "style=\"${saldoFinalRsTotal<0?'color:#b42318;':''}font-size:17px;\""),
+         "{estourado:'#dc2626', critico:'#dc2626', atencao:'#d97706', confortavel:'#16a34a'}"),
+        ("<span class=\"v\" style=\"${hhSaldoFinal<0?'color:#ff6b74;':''}\">", "<span class=\"v\" style=\"${hhSaldoFinal<0?'color:var(--pro-crit);':''}\">"),
+        ("style=\"${saldoFinalRsTotal<0?'color:#ff6b74;':''}font-size:17px;\"", "style=\"${saldoFinalRsTotal<0?'color:var(--pro-crit);':''}font-size:17px;\""),
         ("const needleColor = critical ? '#ff6b74' : '#fff';", "const needleColor = critical ? 'var(--pro-crit)' : 'var(--pro-text)';"),
         ("${b2x.toFixed(1)},${b2y.toFixed(1)}\" fill=\"${needleColor}\"/>", "${b2x.toFixed(1)},${b2y.toFixed(1)}\" style=\"fill:${needleColor}\"/>"),
         ("r=\"4.5\" fill=\"${needleColor}\"/>", "r=\"4.5\" style=\"fill:${needleColor}\"/>"),
-        ("<span class=\"gv\" style=\"${critical?'color:#ff6b74;':''}\">", "<span class=\"gv\" style=\"${critical?'color:#b42318;':''}\">"),
-        ("stroke=\"${major?'rgba(255,255,255,.7)':'rgba(255,255,255,.3)'}\"", "stroke=\"${major?'#7a8391':'#b8bfc8'}\""),
+        ("<span class=\"gv\" style=\"${critical?'color:#ff6b74;':''}\">", "<span class=\"gv\" style=\"${critical?'color:var(--pro-crit);':''}\">"),
+        ("stroke=\"${major?'rgba(255,255,255,.7)':'rgba(255,255,255,.3)'}\"", "style=\"stroke:${major?'var(--pro-text-3)':'var(--pro-line)'}\""),
         ("font-size=\"11\" font-weight=\"700\" fill=\"#fff\">${i*10}</text>", "font-size=\"11\" font-weight=\"600\" style=\"fill:var(--pro-text-2)\">${i*10}</text>"),
         ("<circle cx=\"${cx}\" cy=\"${cy}\" r=\"10\" fill=\"var(--navy)\" stroke=\"rgba(255,255,255,.35)\" stroke-width=\"2\"/>",
          "<circle cx=\"${cx}\" cy=\"${cy}\" r=\"9\" style=\"fill:var(--pro-text); stroke:var(--pro-surface-2)\" stroke-width=\"2\"/>"),
