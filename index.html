@@ -58,7 +58,7 @@ h1 span{color:var(--blue-t);}
 
 /* cartões dos painéis */
 .panels{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; padding:32px 0 0;}
-.panel{position:relative; display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0; padding:24px; border:1px solid var(--line-2); border-radius:14px; background:var(--card); backdrop-filter:blur(6px); transition:border-color .2s, background .2s, transform .2s;}
+.panel{position:relative; display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; padding:24px; border:1px solid var(--line-2); border-radius:14px; background:var(--card); backdrop-filter:blur(6px); transition:border-color .2s, background .2s, transform .2s;}
 .panel::before{content:""; position:absolute; left:24px; right:24px; top:-1px; height:2px; border-radius:2px; background:var(--c);}
 .panel:hover{border-color:color-mix(in srgb, var(--c) 55%, transparent); background:var(--card-hi); transform:translateY(-3px);}
 .p-top{display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3);}
@@ -71,9 +71,7 @@ h2{margin:0; font-size:20px; font-weight:650; letter-spacing:-.015em; line-heigh
 .p-desc{margin:0 0 16px; color:var(--text-2); font-size:14.5px;}
 .p-q{margin:0 0 18px; padding:12px 14px; border-radius:10px; background:rgba(255,255,255,.03); border:1px solid var(--line); font-size:13.5px; color:var(--text);}
 .p-q span{display:block; margin-bottom:3px; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ct);}
-.p-src{align-self:end; padding-top:14px; border-top:1px dashed var(--line-2); font-size:12px; color:var(--text-3);}
-.p-src code{display:block; margin-top:2px; overflow-wrap:anywhere; font-family:var(--mono); font-size:11.5px; color:var(--text-2);}
-.p-go{display:flex; align-items:center; justify-content:space-between; margin-top:16px; font-weight:600; font-size:14.5px; color:var(--ct);}
+.p-go{align-self:end; display:flex; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px dashed var(--line-2); font-weight:600; font-size:14.5px; color:var(--ct);}
 .p-go i{width:34px; height:34px; display:grid; place-items:center; border-radius:9px; border:1px solid color-mix(in srgb, var(--c) 40%, transparent); transition:background .2s;}
 .p-go svg{width:16px; height:16px;}
 .panel:hover .p-go i{background:color-mix(in srgb, var(--c) 18%, transparent);}
@@ -142,7 +140,6 @@ footer .ok::before{content:""; width:7px; height:7px; border-radius:50%; backgro
       </div>
       <p class="p-desc">Compara quem está em campo no dia com o efetivo planejado para cada OS e função, mostrando presenças, ausências e férias.</p>
       <p class="p-q"><span>Responde</span>O efetivo em campo hoje bate com o que foi planejado?</p>
-      <div class="p-src">Planilha de exemplo: <code>Apontamento_x_Empilhamento_EXEMPLO.xlsx</code></div>
       <div class="p-go">Abrir painel <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
     </a>
 
@@ -154,7 +151,6 @@ footer .ok::before{content:""; width:7px; height:7px; border-radius:50%; backgro
       </div>
       <p class="p-desc">Soma as horas paradas por interferência, separa a responsabilidade entre BarchMind e cliente e acompanha a situação dos RDCs.</p>
       <p class="p-q"><span>Responde</span>Onde a equipe perde horas e quem é o responsável?</p>
-      <div class="p-src">Planilha de exemplo: <code>Base_Painel_de_improdutividades_EXEMPLO.xlsx</code></div>
       <div class="p-go">Abrir painel <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
     </a>
 
@@ -166,7 +162,6 @@ footer .ok::before{content:""; width:7px; height:7px; border-radius:50%; backgro
       </div>
       <p class="p-desc">Mostra as horas-homem (HH) previstas, realizadas e o saldo de cada OS, com a projeção de quantos dias de saldo restam por função.</p>
       <p class="p-q"><span>Responde</span>Quais OS vão estourar as horas previstas?</p>
-      <div class="p-src">Planilha de exemplo: <code>Relatorio_Saldo_OS_EXEMPLO.xlsx</code></div>
       <div class="p-go">Abrir painel <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
     </a>
   </main>
